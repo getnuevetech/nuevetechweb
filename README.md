@@ -1,3 +1,16 @@
+# Nueve Technologies web
+
+React + TypeScript + Vite frontend with a Hono/tRPC API and MySQL (Drizzle).
+
+**Deploy with Docker (Lightsail):** see [DEPLOY.md](./DEPLOY.md).
+
+```bash
+cp .env.docker.example .env   # fill secrets
+docker compose up --build -d
+```
+
+---
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
