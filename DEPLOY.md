@@ -84,24 +84,20 @@ Check from the server:
 curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1/
 ```
 
-### 6. HTTPS with your domain (Let’s Encrypt)
-Replace the contents of `Caddyfile` with:
-
-```
-nuevetech.io, www.nuevetech.io {
-	encode gzip zstd
-	reverse_proxy app:3000
-}
-```
-
-DNS A record → Lightsail static IP (ports **80** and **443** open), then:
+### 6. HTTPS domain config
+`Caddyfile` is already set for `nuevetech.io` + `www`. Ensure DNS A records point at the Lightsail static IP and ports **80/443** are open, then:
 
 ```bash
 docker compose up -d caddy
 docker compose logs -f caddy
 ```
 
-Caddy will obtain and renew certificates automatically and serve HTTPS on 443 (with HTTP on 80).
+For IP-only (no domain), use:
+
+```bash
+cp Caddyfile.ip.example Caddyfile
+docker compose up -d caddy
+```
 
 ### 7. Updates
 ```bash
