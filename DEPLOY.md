@@ -173,3 +173,16 @@ docker compose down -v
 docker compose up -d --build
 docker compose logs -f app
 ```
+
+### If `db` is unhealthy
+
+```bash
+docker compose logs db
+docker compose ps
+free -h
+```
+
+Common causes:
+- **Low memory** — MySQL 8 needs ~512MB+. Use a **2 GB** Lightsail plan (or add swap).
+- **Bad `.env` passwords** — avoid `#`, `"`, `'`, spaces, or `$` in passwords.
+- **Corrupt volume after a crashed first boot** — `docker compose down -v && docker compose up -d`
