@@ -9,9 +9,9 @@ services:
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:-changeme}
     volumes:
       - mysql_data:/var/lib/mysql
-    ports:
-      # Optional local access; omit publish on Lightsail if unused
-      - "${MYSQL_HOST_PORT:-3306}:3306"
+    # Not published to the host — only reachable by `app` on the Docker network
+    expose:
+      - "3306"
     healthcheck:
       # Do not quote $$MYSQL_ROOT_PASSWORD — quotes become part of the password
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
@@ -41,8 +41,27 @@ services:
       KIMI_OPEN_URL: ${KIMI_OPEN_URL}
       OWNER_UNION_ID: ${OWNER_UNION_ID:-}
       RUN_DB_PUSH: ${RUN_DB_PUSH:-1}
+    # Not published to the host — only reachable by Caddy on the Docker network
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
     ports:
-      - "${APP_HOST_PORT:-3000}:3000"
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
 
 volumes:
   mysql_data:
+  caddy_data:
+  caddy_config:
