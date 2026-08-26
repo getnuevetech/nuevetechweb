@@ -150,20 +150,26 @@ docker compose down -v       # stop and DELETE database volume
 
 Health: container healthcheck hits `/`. API smoke test: `/api/trpc/ping`.
 
-### If `db` is unhealthy
+### If app loops on “Waiting for database…”
+
+`db` can be healthy while the app still cannot log in.
 
 ```bash
-docker compose logs db
-docker compose ps
-free -h
+# See the real error (after pulling the entrypoint fix)
+docker compose logs --tail=50 app
+
+# Inspect what the app is using (password redacted in new logs)
+docker compose exec app printenv DATABASE_URL
+
+# Must use host "db", and password must match MYSQL_PASSWORD
+grep -E '^(MYSQL_|DATABASE_URL=)' .env
 ```
 
-Common causes:
-- **Low memory** — MySQL 8 needs ~512MB+. Use a **2 GB** Lightsail plan (or add swap).
-- **Bad `.env` passwords** — `MYSQL_ROOT_PASSWORD` / `MYSQL_PASSWORD` / `DATABASE_URL` must agree; avoid `#`, `"`, `'`, spaces, or `$` in passwords.
-- **Corrupt volume after a crashed first boot** — reset DB data (destroys DB contents):
+If you changed MySQL passwords after the first successful `db` start, the volume still has the **old** password. Reset it (destroys DB data):
 
 ```bash
+# Make sure .env MYSQL_* and DATABASE_URL all match first
 docker compose down -v
-docker compose up --build -d
+docker compose up -d --build
+docker compose logs -f app
 ```
