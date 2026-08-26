@@ -1,8 +1,11 @@
-# SITE_ADDRESS from Compose/.env.
-# Unset/empty → listen on :80 (HTTP, bare IP works).
-# Domain + auto HTTPS → SITE_ADDRESS=nuevetech.io (open 80+443; DNS A → instance).
+# HTTP on port 80 (works with bare IP). App stays private on Docker network.
+# For HTTPS with a domain, replace `:80` with your domain, e.g.:
+#   nuevetech.io, www.nuevetech.io {
+#     encode gzip zstd
+#     reverse_proxy app:3000
+#   }
 
-{$SITE_ADDRESS::80} {
+:80 {
 	encode gzip zstd
 	reverse_proxy app:3000
 }

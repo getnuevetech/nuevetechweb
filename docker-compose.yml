@@ -54,10 +54,6 @@ services:
       - "80:80"
       - "443:443"
       - "443:443/udp"
-    environment:
-      # Leave empty for HTTP on :80. Set to your domain for auto HTTPS.
-      # Avoid Compose default ${VAR:-:80} — the colon breaks parsing.
-      SITE_ADDRESS: ${SITE_ADDRESS:-}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data

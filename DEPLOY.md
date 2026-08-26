@@ -55,7 +55,8 @@ Required for the **public marketing site**:
 | Variable | Notes |
 |----------|--------|
 | `MYSQL_*` / `DATABASE_URL` | Must match; host must be `db` |
-| `SITE_ADDRESS` | Leave empty for IP HTTP on :80; set `nuevetech.io` for auto HTTPS |
+
+Caddy serves **:80** by default (see `Caddyfile`). For HTTPS, edit `Caddyfile` to use your domain instead of `:80`, then `docker compose up -d caddy`.
 
 Optional (only for `/login` + `/admin` via Kimi OAuth):
 | Variable | Notes |
