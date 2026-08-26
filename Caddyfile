@@ -1,8 +1,8 @@
-# SITE_ADDRESS comes from Compose env (default :80 for IP-only HTTP).
-# For automatic HTTPS, set SITE_ADDRESS=nuevetech.io (or your domain) in .env
-# and open ports 80 + 443 on Lightsail. Point the domain A record at the instance.
+# SITE_ADDRESS from Compose/.env.
+# Unset/empty → listen on :80 (HTTP, bare IP works).
+# Domain + auto HTTPS → SITE_ADDRESS=nuevetech.io (open 80+443; DNS A → instance).
 
-{$SITE_ADDRESS} {
+{$SITE_ADDRESS::80} {
 	encode gzip zstd
 	reverse_proxy app:3000
 }

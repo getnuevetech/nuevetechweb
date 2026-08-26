@@ -55,7 +55,7 @@ Required for the **public marketing site**:
 | Variable | Notes |
 |----------|--------|
 | `MYSQL_*` / `DATABASE_URL` | Must match; host must be `db` |
-| `SITE_ADDRESS` | `:80` for IP-only HTTP, or `nuevetech.io` for auto HTTPS |
+| `SITE_ADDRESS` | Leave empty for IP HTTP on :80; set `nuevetech.io` for auto HTTPS |
 
 Optional (only for `/login` + `/admin` via Kimi OAuth):
 | Variable | Notes |
