@@ -7,6 +7,9 @@ const JWT_ALG = "HS256";
 export async function signSessionToken(
   payload: SessionPayload,
 ): Promise<string> {
+  if (!env.appSecret) {
+    throw new Error("APP_SECRET is not configured");
+  }
   const secret = new TextEncoder().encode(env.appSecret);
   return new jose.SignJWT(payload)
     .setProtectedHeader({ alg: JWT_ALG })
@@ -20,6 +23,10 @@ export async function verifySessionToken(
 ): Promise<SessionPayload | null> {
   if (!token) {
     console.warn("[session] No token provided for verification.");
+    return null;
+  }
+  if (!env.appSecret) {
+    console.warn("[session] APP_SECRET is not configured.");
     return null;
   }
   try {

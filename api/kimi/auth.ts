@@ -15,6 +15,7 @@ async function exchangeAuthCode(
   code: string,
   redirectUri: string,
 ): Promise<TokenResponse> {
+  assertAuthConfigured();
   const body = new URLSearchParams({
     grant_type: "authorization_code",
     code,
@@ -37,14 +38,30 @@ async function exchangeAuthCode(
   return resp.json() as Promise<TokenResponse>;
 }
 
-const jwks = jose.createRemoteJWKSet(
-  new URL(`${env.kimiAuthUrl}/api/.well-known/jwks.json`),
-);
+function assertAuthConfigured() {
+  if (!env.authConfigured) {
+    throw new Error(
+      "Kimi auth is not configured. Set APP_ID, APP_SECRET, KIMI_AUTH_URL, and KIMI_OPEN_URL to enable /login and /admin.",
+    );
+  }
+}
+
+let jwks: ReturnType<typeof jose.createRemoteJWKSet> | null = null;
+
+function getJwks() {
+  assertAuthConfigured();
+  if (!jwks) {
+    jwks = jose.createRemoteJWKSet(
+      new URL(`${env.kimiAuthUrl}/api/.well-known/jwks.json`),
+    );
+  }
+  return jwks;
+}
 
 async function verifyAccessToken(
   accessToken: string,
 ): Promise<{ userId: string; clientId: string }> {
-  const { payload } = await jose.jwtVerify(accessToken, jwks);
+  const { payload } = await jose.jwtVerify(accessToken, getJwks());
   const userId = payload.user_id as string;
   const clientId = payload.client_id as string;
   if (!userId) {
@@ -73,6 +90,16 @@ export async function authenticateRequest(headers: Headers) {
 
 export function createOAuthCallbackHandler() {
   return async (c: Context) => {
+    if (!env.authConfigured) {
+      return c.json(
+        {
+          error:
+            "Kimi auth is not configured. Set APP_ID, APP_SECRET, KIMI_AUTH_URL, and KIMI_OPEN_URL to enable login.",
+        },
+        503,
+      );
+    }
+
     const code = c.req.query("code");
     const state = c.req.query("state");
     const error = c.req.query("error");

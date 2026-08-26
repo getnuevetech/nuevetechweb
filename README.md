@@ -4,8 +4,10 @@ React + TypeScript + Vite frontend with a Hono/tRPC API and MySQL (Drizzle).
 
 **Deploy with Docker (Lightsail):** see [DEPLOY.md](./DEPLOY.md).
 
+Public marketing site needs MySQL only. Kimi `APP_ID` / OAuth vars are optional (admin CMS only).
+
 ```bash
-cp .env.docker.example .env   # fill secrets
+cp .env.docker.example .env   # MySQL passwords are enough to start
 docker compose up --build -d
 ```
 

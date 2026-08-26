@@ -44,16 +44,20 @@ cp .env.docker.example .env
 nano .env
 ```
 
-Required values:
+Required values for the **public marketing site**:
+| Variable | Notes |
+|----------|--------|
+| `MYSQL_*` / `DATABASE_URL` | Must match; host must be `db` when using Compose MySQL |
+
+Optional (only if you want `/login` + `/admin` CMS via Kimi OAuth):
 | Variable | Notes |
 |----------|--------|
 | `APP_ID` / `APP_SECRET` | Kimi OAuth app credentials |
 | `VITE_APP_ID` / `VITE_KIMI_AUTH_URL` | Baked into the frontend at **image build** time |
 | `KIMI_AUTH_URL` / `KIMI_OPEN_URL` | Backend OAuth endpoints |
-| `MYSQL_*` / `DATABASE_URL` | Must match; host must be `db` when using Compose MySQL |
-| `OWNER_UNION_ID` | Optional; that user becomes admin on first login |
+| `OWNER_UNION_ID` | That user becomes admin on first login |
 
-OAuth redirect URI to register with Kimi:
+If using admin login, register this OAuth redirect URI with Kimi:
 
 `https://YOUR_DOMAIN/api/oauth/callback`
 
