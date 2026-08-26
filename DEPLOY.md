@@ -142,9 +142,28 @@ Open container power/ports for HTTPS via Lightsail’s public endpoint, and set 
 
 ```bash
 docker compose logs -f app
+docker compose logs -f db
 docker compose exec app sh
 docker compose down          # stop (keeps MySQL volume)
 docker compose down -v       # stop and DELETE database volume
 ```
 
 Health: container healthcheck hits `/`. API smoke test: `/api/trpc/ping`.
+
+### If `db` is unhealthy
+
+```bash
+docker compose logs db
+docker compose ps
+free -h
+```
+
+Common causes:
+- **Low memory** — MySQL 8 needs ~512MB+. Use a **2 GB** Lightsail plan (or add swap).
+- **Bad `.env` passwords** — `MYSQL_ROOT_PASSWORD` / `MYSQL_PASSWORD` / `DATABASE_URL` must agree; avoid `#`, `"`, `'`, spaces, or `$` in passwords.
+- **Corrupt volume after a crashed first boot** — reset DB data (destroys DB contents):
+
+```bash
+docker compose down -v
+docker compose up --build -d
+```
