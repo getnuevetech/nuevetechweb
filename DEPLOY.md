@@ -8,7 +8,7 @@ This app is a single Node process: Vite-built React UI + Hono/tRPC API (`npm sta
 
 ```bash
 cp .env.docker.example .env
-# set MySQL passwords; optionally SITE_ADDRESS=your.domain
+# set MySQL passwords
 
 docker compose up --build -d
 ```
