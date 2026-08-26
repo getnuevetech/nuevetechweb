@@ -56,7 +56,7 @@ Required for the **public marketing site**:
 |----------|--------|
 | `MYSQL_*` / `DATABASE_URL` | Must match; host must be `db` |
 
-Caddy serves **:80** by default (see `Caddyfile`). For HTTPS, edit `Caddyfile` to use your domain instead of `:80`, then `docker compose up -d caddy`.
+Caddy listens on **:80** and **:443** (see `Caddyfile`). Port 443 uses a local cert until you switch to a domain for Let’s Encrypt.
 
 Optional (only for `/login` + `/admin` via Kimi OAuth):
 | Variable | Notes |
