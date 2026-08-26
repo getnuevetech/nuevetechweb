@@ -85,11 +85,13 @@ curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1/
 ```
 
 ### 6. HTTPS with your domain
-In `.env`:
+Edit `Caddyfile` and replace `:80` with your domain:
 
-```bash
-SITE_ADDRESS=nuevetech.io
-# or: SITE_ADDRESS=nuevetech.io, www.nuevetech.io
+```
+nuevetech.io, www.nuevetech.io {
+	encode gzip zstd
+	reverse_proxy app:3000
+}
 ```
 
 DNS A record → Lightsail static IP, then:
