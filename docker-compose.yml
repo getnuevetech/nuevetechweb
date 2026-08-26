@@ -13,8 +13,8 @@ services:
       # Optional local access; omit publish on Lightsail if unused
       - "${MYSQL_HOST_PORT:-3306}:3306"
     healthcheck:
-      # Official MySQL image helper — avoids brittle root-password quoting
-      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      # Do not quote $$MYSQL_ROOT_PASSWORD — quotes become part of the password
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
       interval: 10s
       timeout: 5s
       retries: 30
