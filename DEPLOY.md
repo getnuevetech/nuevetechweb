@@ -84,8 +84,8 @@ Check from the server:
 curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1/
 ```
 
-### 6. HTTPS with your domain
-Edit `Caddyfile` and replace `:80` with your domain:
+### 6. HTTPS with your domain (Let’s Encrypt)
+Replace the contents of `Caddyfile` with:
 
 ```
 nuevetech.io, www.nuevetech.io {
@@ -94,14 +94,14 @@ nuevetech.io, www.nuevetech.io {
 }
 ```
 
-DNS A record → Lightsail static IP, then:
+DNS A record → Lightsail static IP (ports **80** and **443** open), then:
 
 ```bash
 docker compose up -d caddy
 docker compose logs -f caddy
 ```
 
-Caddy obtains and renews Let’s Encrypt certificates automatically.
+Caddy will obtain and renew certificates automatically and serve HTTPS on 443 (with HTTP on 80).
 
 ### 7. Updates
 ```bash

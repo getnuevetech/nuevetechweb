@@ -1,11 +1,24 @@
-# HTTP on port 80 (works with bare IP). App stays private on Docker network.
-# For HTTPS with a domain, replace `:80` with your domain, e.g.:
+# Listens on both :80 (HTTP) and :443 (HTTPS).
+# :443 uses an internal/self-signed cert so the port is open without a domain.
+# For real Let's Encrypt certs, replace this file with your domain block, e.g.:
+#
 #   nuevetech.io, www.nuevetech.io {
 #     encode gzip zstd
 #     reverse_proxy app:3000
 #   }
+#
+# That domain form automatically serves HTTPS on 443 and HTTP→HTTPS on 80.
 
-:80 {
+(app_proxy) {
 	encode gzip zstd
 	reverse_proxy app:3000
+}
+
+:80 {
+	import app_proxy
+}
+
+:443 {
+	tls internal
+	import app_proxy
 }
